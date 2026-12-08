@@ -1,0 +1,11 @@
+build_iverilog/
+06_SIM_LOGS/
+reports/
+*.vvp
+*.vcd
+*.log
+__pycache__/
+*.py[cod]
+.Xil/
+*.jou
+*.str
