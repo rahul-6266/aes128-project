@@ -1,0 +1,30 @@
+name: AES-128 Verilog & Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Run Python AES-128 reference model
+        run: python3 05_PYTHON_MODEL/aes_reference.py --trace
+
+      - name: Run Icarus Verilog regression (8 testbenches)
+        run: bash 04_SCRIPTS/run_iverilog_regression.sh
